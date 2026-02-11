@@ -1,0 +1,32 @@
+# === Переменные ===
+# Компилятор C
+CC = gcc
+
+# Определяем флаги компилятора:
+# -Wall: включить все предупреждения
+# -Werror: считать предупреждения ошибками
+# -Iinclude: указать компилятору, где искать заголовочные файлы (в папке 'include')
+CFLAGS = -Wall -Werror -Iinclude
+
+# === Цель по умолчанию: сборка программы ===
+# make запустит эту цель, если вы просто введете команду "make"
+all: my_app
+
+# === Правило для сборки исполняемого файла ===
+# Чтобы собрать my_app, нужно сначала скомпилировать main.o и my_lib.o
+my_app: src/main.o src/my_lib.o
+	$(CC) src/main.o src/my_lib.o -o my_app # линкуем объектные файлы в исполняемый
+
+# === Правила для компиляции .с файлов в .o ===
+
+# Чтобы получить src/main.o из src/main.c:
+src/main.o: src/main.c include/my_lib.h
+	$(CC) $(CFLAGS) -c src/main.c -o src/main.o # компилируем
+
+# Чтобы получить src/my_lib.o из src/my_lib.c:
+src/my_lib.o: src/my_lib.c include/my_lib.h # src/my_lib.o зависит от src/my_lib.c
+	$(CC) $(CFLAGS) -c src/my_lib.c -o src/my_lib.o # компилируем
+
+# === Цель для очистки проекта ===
+clean:
+	rm -f src/main.o src/my_lib.o my_app # удаляем объектные файлы и
